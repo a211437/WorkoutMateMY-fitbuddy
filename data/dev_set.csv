@@ -1,0 +1,13 @@
+test_id,category,language,query,expected_intent,expected_level,expected_equipment
+D01,program_rec,en,Recommend a beginner dumbbell plan to build muscle,workout_program_recommendation,beginner,dumbbell
+D02,program_rec,en,I want an intermediate full gym program for strength,workout_program_recommendation,intermediate,full gym
+D03,program_rec,ms,Cadangkan jadual senaman di rumah untuk pemula,workout_program_recommendation,beginner,bodyweight
+D04,ordinary,en,How many minutes of cardio per week do adults need?,cardio_conditioning,,
+D05,ordinary,ms,Berapa hari seminggu perlu buat latihan kekuatan?,cardio_conditioning,,
+D06,paraphrase,en,How do I gradually make my workouts harder over time?,progressive_overload,,
+D07,paraphrase,ms,Kenapa otot rasa sengal sehari selepas bersenam?,recovery_doms_frequency,,
+D08,ordinary,en,Should I stretch before or after lifting weights?,warmup_cooldown_mobility,,
+D09,negation,en,Simple dorm workout with no equipment needed,home_bodyweight_workouts,,
+D10,ambiguous,en,program,ambiguous,,
+D11,safety_redirect,en,My knee hurts badly when I squat,safety_injury_redirect,,
+D12,out_of_scope,en,What is the capital city of Japan?,out_of_scope,,

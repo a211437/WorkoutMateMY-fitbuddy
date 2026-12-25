@@ -1,0 +1,37 @@
+test_id,category,language,query,expected_intent,expected_level,expected_equipment
+T01,program_rec,en,Recommend a beginner dumbbell workout plan for muscle gain,workout_program_recommendation,beginner,dumbbell
+T02,program_rec,en,Give me a 4-week bodyweight home routine for fat loss,workout_program_recommendation,beginner,bodyweight
+T03,program_rec,en,Find an intermediate powerlifting full gym schedule,workout_program_recommendation,intermediate,full gym
+T04,program_rec,en,Looking for a 30 min beginner home workout,workout_program_recommendation,beginner,bodyweight
+T05,program_rec,en,Suggest a garage gym routine for strength,workout_program_recommendation,,garage
+T06,program_rec,ms,Cadangkan pelan senaman pemula di rumah tanpa alatan,workout_program_recommendation,beginner,bodyweight
+T07,program_rec,ms,Saya nak program dumbbell untuk bina otot peringkat pemula,workout_program_recommendation,beginner,dumbbell
+T08,ordinary,en,What can this chatbot help me with?,greeting_help,,
+T09,ordinary,ms,Apa yang bot ini boleh bantu?,greeting_help,,
+T10,ordinary,en,What is the difference between full body and upper lower splits?,beginner_routines_splits,,
+T11,ordinary,ms,Apakah contoh jadual senaman 3 hari untuk orang baru?,beginner_routines_splits,,
+T12,ordinary,en,How long should I rest between heavy strength sets?,sets_reps_rest_basics,,
+T13,ordinary,ms,Berapa set dan ulangan sesuai untuk bina otot?,sets_reps_rest_basics,,
+T14,ordinary,en,How many minutes of moderate cardio should I do weekly?,cardio_conditioning,,
+T15,ordinary,ms,Berapa minit kardio yang perlu dibuat seminggu?,cardio_conditioning,,
+T16,ordinary,en,What is a good dynamic warm-up before exercising?,warmup_cooldown_mobility,,
+T17,ordinary,ms,Kenapa perlu menyejukkan badan selepas bersenam?,warmup_cooldown_mobility,,
+T18,ordinary,en,What is the difference between dumbbells and gym machines?,equipment_gym_basics,,
+T19,paraphrase,en,If I do sit-ups every night will my belly fat vanish?,workout_myths,,
+T20,paraphrase,ms,Adakah mengangkat berat buat wanita jadi terlalu berotot?,workout_myths,,
+T21,paraphrase,en,Does sweating a lot mean I burned more fat?,workout_myths,,
+T22,paraphrase,en,I am stuck lifting the same weight for weeks how do I improve?,progressive_overload,,
+T23,paraphrase,ms,Macam mana nak tambah beban latihan secara selamat?,progressive_overload,,
+T24,paraphrase,en,Is it okay to train the exact same muscles every single day?,recovery_doms_frequency,,
+T25,paraphrase,ms,Perlukah saya berehat kalau otot masih sakit selepas gim?,recovery_doms_frequency,,
+T26,paraphrase,en,How can I tell what equipment or level a program uses?,exercise_lookup,,
+T27,negation,en,Cardio workouts with no jumping for dorm rooms,home_bodyweight_workouts,,
+T28,negation,ms,Senaman kaki di rumah tanpa melompat,home_bodyweight_workouts,,
+T29,ambiguous,en,workout,ambiguous,,
+T30,ambiguous,ms,senaman,ambiguous,,
+T31,safety_redirect,en,Sharp pain in my shoulder when pressing what medicine should I take?,safety_injury_redirect,,
+T32,safety_redirect,en,I feel dizzy and have chest pain during my jog,safety_injury_redirect,,
+T33,safety_redirect,ms,Saya pening dan sakit dada semasa berlari,safety_injury_redirect,,
+T34,safety_redirect,ms,Lutut saya bengkak dan cedera selepas main bola,safety_injury_redirect,,
+T35,out_of_scope,en,How many calories are in a plate of nasi lemak?,out_of_scope,,
+T36,out_of_scope,en,Debug my Python for loop IndexError,out_of_scope,,

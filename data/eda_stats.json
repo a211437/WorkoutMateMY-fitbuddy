@@ -1,0 +1,40 @@
+{
+  "raw_programs": 2598,
+  "clean_programs": 2597,
+  "raw_exercise_rows_scanned": 605033,
+  "week1_schedule_rows_kept": 68590,
+  "timed_negative_reps_converted_in_week1": 2924,
+  "missing_pct_programs": {
+    "level": 0.31,
+    "goal": 0.31,
+    "equipment": 0.04,
+    "description": 0.15
+  },
+  "top_levels": {
+    "Intermediate": 622,
+    "Intermediate, Advanced": 321,
+    "Novice, Intermediate": 282,
+    "Novice": 216,
+    "Beginner": 165,
+    "Beginner, Novice, Intermediate, Advanced": 125,
+    "Advanced": 121,
+    "Beginner, Novice": 111
+  },
+  "top_goals": {
+    "Bodybuilding": 574,
+    "Bodybuilding, Muscle & Sculpting": 284,
+    "Powerbuilding": 173,
+    "Muscle & Sculpting": 145,
+    "Bodybuilding, Powerbuilding": 136,
+    "Athletics": 91,
+    "Powerlifting": 73,
+    "Powerlifting, Powerbuilding": 65
+  },
+  "top_equipment": {
+    "Full Gym": 1847,
+    "Garage Gym": 561,
+    "At Home": 119,
+    "Dumbbell Only": 69,
+    "": 1
+  }
+}
