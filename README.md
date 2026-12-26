@@ -97,6 +97,6 @@ To rebuild the program data, put the raw Kaggle CSVs in `data/raw/` and run `pyt
 | Name | Matric No. | GitHub | Responsibilities |
 |---|---|---|---|
 | Muhammad Firdaus bin Suhaimi | A211437 | `@a211437` | Hybrid pipeline (`src/retriever.py`), Gemini fallback, Streamlit UI (`app.py`), GitHub setup |
-| *(Add teammate 2)* | *(Matric)* | *(@username)* | *e.g., Data cleaning (`src/prepare_data.py`), `kb_faqs.csv` curation & citations* |
-| *(Add teammate 3)* | *(Matric)* | *(@username)* | *e.g., `src/preprocess.py`, `dev_set.csv` & `test_set.csv` curation* |
-| *(Add teammate 4)* | *(Matric)* | *(@username)* | *e.g., `src/evaluate.py`, error analysis, plots & report compilation* |
+| Manveer Singh a/l Ravinder Singh | A211153 | `@a211153-boop` | Data cleaning (`src/prepare_data.py`), `kb_faqs.csv` curation & citations |
+| Muhammad Aiman Faiq bin Emran | A211494 | `@aimanfaiq` | `src/preprocess.py`, `dev_set.csv` & `test_set.csv` curation |
+| Muhammad Izzaat Amir bin Mohd Zakir | A211680 | `@izzatamirzaki` | `src/evaluate.py`, error analysis, plots & report compilation |
