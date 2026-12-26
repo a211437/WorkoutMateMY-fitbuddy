@@ -74,7 +74,7 @@ python -m src.evaluate   # Evaluates on data/test_set.csv and writes outputs/
 | `data/diagnostic_set.csv` (36) | Earlier test questions kept for fault finding only |
 | `outputs/first_run/` | Baseline results from the first run on the 40 test questions |
 
-**Results so far (TF-IDF):** **22/40** correct on the held-out test set (first run: `18/40`; original version: `10/40`). Two faults were fixed after the first run. Sentence-BERT still needs to be tuned and evaluated on this version.
+**Results on the 40-question test set:** **Sentence-BERT 27/40**, **TF-IDF 22/40** (first run: `18/40`, original version: `10/40`). Two faults were fixed after the first TF-IDF run.
 
 ---
 
