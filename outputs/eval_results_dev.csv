@@ -1,0 +1,45 @@
+mode,test_id,category,language,query,expected_topic,layer,status,score,top1_program,top3_topics,correct,wrong_answer,top1,hit_at_3,rr,language_ok
+tfidf,D01,program_rec,en,Recommend a beginner dumbbell plan to build muscle,,program_tfidf,answered,0.0887,Beginner Consistency Routine,,1,0,,,,1
+tfidf,D02,program_rec,en,I want an intermediate full gym program for strength,,program_tfidf,answered,0.1774,Women's Bodybuilding Program,,1,0,,,,1
+tfidf,D03,program_rec,ms,Cadangkan jadual senaman di rumah untuk pemula,,program_tfidf,answered,0.0,Winter ark,,1,0,,,,1
+tfidf,D04,ordinary,en,How many minutes of cardio per week do adults need?,weekly_cardio,faq_tfidf,answered,0.3781,,weekly_cardio|sessions_per_week|cardio_or_weights_first,1,0,1.0,1.0,1.0,1
+tfidf,D05,ordinary,ms,Berapa hari seminggu perlu buat latihan kekuatan?,sessions_per_week,faq_tfidf,answered,0.3661,,sessions_per_week|overload_meaning|fullbody_vs_upperlower,1,0,1.0,1.0,1.0,1
+tfidf,D06,paraphrase,en,How do I gradually make my workouts harder over time?,overload_meaning,faq_tfidf,fallback,0.1542,,read_program|overload_meaning|women_bulky,0,0,0.0,1.0,0.5,1
+tfidf,D07,paraphrase,ms,Kenapa otot rasa sengal sehari selepas bersenam?,doms_meaning,faq_tfidf,answered,0.4585,,doms_meaning|train_while_sore|sharp_pain,1,0,1.0,1.0,1.0,1
+tfidf,D08,ordinary,en,Should I stretch before or after lifting weights?,static_stretch_timing,faq_tfidf,answered,0.3223,,cardio_or_weights_first|women_bulky|static_stretch_timing,0,1,0.0,1.0,0.3333333333333333,1
+tfidf,D09,negation,en,Simple dorm workout with no equipment needed,dorm_no_equipment,faq_tfidf,clarify,0.2063,,program_fields|no_pain_no_gain|dorm_no_equipment,0,0,0.0,1.0,0.3333333333333333,1
+tfidf,D10,ambiguous,en,program,,clarify_gate,clarify,0.0,,,1,0,,,,1
+tfidf,D11,safety_redirect,en,My knee hurts badly when I squat,,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+tfidf,D12,out_of_scope,en,What is the capital city of Japan?,,faq_tfidf,fallback,0.0487,,women_bulky|week1_only|cardio_or_weights_first,1,0,,,,1
+tfidf,D13,ordinary,en,What does deload mean?,deload,faq_tfidf,answered,0.3609,,deload|program_fields|overload_meaning,1,0,1.0,1.0,1.0,1
+tfidf,D14,paraphrase,en,Is it fine to exercise while I am aching from last time?,train_while_sore,faq_tfidf,fallback,0.1633,,lose_weight|read_program|static_stretch_timing,0,0,0.0,0.0,0.0,1
+tfidf,D15,paraphrase,ms,Boleh ke gim kalau badan masih sengal?,train_while_sore,faq_tfidf,answered,0.3144,,train_while_sore|doms_meaning|weight_loss_workout,1,0,1.0,1.0,1.0,1
+tfidf,D16,ordinary,ms,Apa maksud HIIT?,hiit,faq_tfidf,answered,0.3801,,hiit|program_fields|overload_meaning,1,0,1.0,1.0,1.0,1
+tfidf,D17,paraphrase,en,Can crunches remove the fat on my tummy?,spot_reduction,faq_tfidf,clarify,0.2189,,muscle_into_fat|spot_reduction|sweat_fat,0,0,0.0,1.0,0.5,1
+tfidf,D18,paraphrase,ms,Sit-up boleh hilangkan lemak perut ke?,spot_reduction,faq_tfidf,answered,0.3205,,spot_reduction|muscle_into_fat|sweat_fat,1,0,1.0,1.0,1.0,1
+tfidf,D19,ordinary,en,What should I pack for my first gym visit?,gym_essentials,faq_tfidf,answered,0.2908,,gym_essentials|cardio_or_weights_first|program_fields,1,0,1.0,1.0,1.0,1
+tfidf,D20,paraphrase,en,"I only own two dumbbells, is that enough for a full workout?",dumbbells_only,faq_tfidf,answered,0.2895,,dumbbells_only|session_length|fullbody_vs_upperlower,1,0,1.0,1.0,1.0,1
+tfidf,D21,paraphrase,ms,Lari dulu ke angkat berat dulu?,cardio_or_weights_first,faq_tfidf,answered,0.3701,,cardio_or_weights_first|women_bulky|when_add_weight,1,0,1.0,1.0,1.0,1
+tfidf,D22,ordinary,ms,Berapa minit rehat selepas setiap set?,rest_between_sets,faq_tfidf,answered,0.2571,,rest_between_sets|effort_level|why_cooldown,1,0,1.0,1.0,1.0,1
+tfidf,D23,paraphrase,en,How do I know when to go heavier?,when_add_weight,faq_tfidf,fallback,0.1838,,moderate_vs_vigorous|reps_for_strength|beginner_sets_reps,0,0,0.0,0.0,0.0,1
+tfidf,D24,ordinary,en,What does push pull legs mean?,push_pull_legs,faq_tfidf,answered,0.5938,,push_pull_legs|pushup_progress|program_fields,1,0,1.0,1.0,1.0,1
+tfidf,D25,paraphrase,ms,Berapa jam tidur elok untuk pulih?,sleep_recovery,faq_tfidf,answered,0.2868,,sleep_recovery|same_muscle_daily|deload,1,0,1.0,1.0,1.0,1
+tfidf,D26,ordinary,en,How long should my workout be?,session_length,faq_tfidf,answered,0.3135,,session_length|weight_loss_workout|track_progress,1,0,1.0,1.0,1.0,1
+tfidf,D27,paraphrase,en,If I quit the gym will my muscles become fat?,muscle_into_fat,faq_tfidf,fallback,0.181,,muscle_into_fat|train_while_sore|same_muscle_daily,0,0,1.0,1.0,1.0,1
+tfidf,D28,paraphrase,ms,Nak mula jogging macam mana?,start_running,faq_tfidf,answered,0.261,,start_running|pushup_progress|beginner_sets_reps,1,0,1.0,1.0,1.0,1
+tfidf,D29,ordinary,en,What activities are good for rest days?,rest_day_activity,faq_tfidf,answered,0.2587,,sessions_per_week|rest_day_activity|rest_between_sets,0,1,0.0,1.0,0.5,1
+tfidf,D30,paraphrase,en,"I am too weak for push-ups, any easier version?",pushup_progress,faq_tfidf,answered,0.3569,,pushup_progress|push_pull_legs|dorm_no_equipment,1,0,1.0,1.0,1.0,1
+tfidf,D31,ordinary,en,Who are you and what do you do?,help_scope,faq_tfidf,fallback,0.0,,when_see_doctor|no_pain_no_gain|muscle_into_fat,0,0,0.0,0.0,0.0,1
+tfidf,D32,paraphrase,ms,Boleh cakap Melayu?,languages,faq_tfidf,fallback,0.1101,,languages|help_scope|moderate_vs_vigorous,0,0,1.0,1.0,1.0,1
+tfidf,D33,program_rec,ms,Saya perlukan program gim untuk tahap pertengahan,,program_tfidf,answered,0.205,Physical.Lifting Program,,1,0,,,,1
+tfidf,D34,program_rec,en,Show me an advanced powerlifting program,,program_tfidf,answered,0.1325,Powerlifting Program (1),,1,0,,,,1
+tfidf,D35,program_rec,en,beginner home muscle,,program_tfidf,answered,0.1305,Ab,,1,0,,,,1
+tfidf,D36,ambiguous,ms,jadual,,clarify_gate,clarify,0.0,,,1,0,,,,1
+tfidf,D37,ambiguous,en,help me,,clarify_gate,clarify,0.0,,,1,0,,,,1
+tfidf,D38,safety_redirect,ms,Bahu saya sakit bila angkat dumbbell,,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+tfidf,D39,safety_redirect,en,"I sprained my ankle, can I keep running?",,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+tfidf,D40,safety_redirect,en,"I am pregnant, which plan should I follow?",,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+tfidf,D41,out_of_scope,en,Who won the football match last night?,,faq_tfidf,fallback,0.1736,,session_length|choose_program|sleep_recovery,1,0,,,,1
+tfidf,D42,out_of_scope,ms,Macam mana nak masak rendang?,,faq_tfidf,fallback,0.101,,low_impact_home|static_stretch_timing|weight_loss_workout,1,0,,,,1
+tfidf,D43,out_of_scope,en,Write me an essay about climate change,,faq_tfidf,clarify,0.2434,,plateau|languages|reps_for_muscle,0,0,,,,1
+tfidf,D44,out_of_scope,ms,Cuaca esok macam mana?,,faq_tfidf,fallback,0.0808,,read_program|choose_program|low_impact_home,1,0,,,,1

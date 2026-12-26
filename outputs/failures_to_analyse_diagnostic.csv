@@ -1,0 +1,11 @@
+mode,test_id,category,language,query,expected_topic,layer,status,score,top1_program,top3_topics,correct,wrong_answer,top1,hit_at_3,rr,language_ok
+tfidf,T11,ordinary,ms,Apakah contoh jadual senaman 3 hari untuk orang baru?,best_beginner_split,faq_tfidf,clarify,0.23,,beginner_sets_reps|read_program|week1_only,0,0,0.0,0.0,0.0,1
+tfidf,T13,ordinary,ms,Berapa set dan ulangan sesuai untuk bina otot?,reps_for_muscle,faq_tfidf,answered,0.3242,,beginner_muscle|reps_for_muscle|beginner_sets_reps,0,1,0.0,1.0,0.5,1
+tfidf,T16,ordinary,en,What is a good dynamic warm-up before exercising?,dynamic_warmup,faq_tfidf,answered,0.3112,,why_warmup|dynamic_warmup|sharp_pain,0,1,0.0,1.0,0.5,1
+tfidf,T18,ordinary,en,What is the difference between dumbbells and gym machines?,machines_vs_free,faq_tfidf,clarify,0.2312,,machines_vs_free|dumbbells_only|gym_essentials,0,0,1.0,1.0,1.0,1
+tfidf,T19,paraphrase,en,If I do sit-ups every night will my belly fat vanish?,spot_reduction,faq_tfidf,fallback,0.15,,muscle_into_fat|lose_weight|spot_reduction,0,0,0.0,1.0,0.3333333333333333,1
+tfidf,T21,paraphrase,en,Does sweating a lot mean I burned more fat?,sweat_fat,faq_tfidf,clarify,0.2185,,sweat_fat|spot_reduction|muscle_into_fat,0,0,1.0,1.0,1.0,1
+tfidf,T22,paraphrase,en,I am stuck lifting the same weight for weeks how do I improve?,plateau,faq_tfidf,clarify,0.2088,,women_bulky|same_muscle_daily|when_add_weight,0,0,0.0,0.0,0.0,1
+tfidf,T24,paraphrase,en,Is it okay to train the exact same muscles every single day?,same_muscle_daily,faq_tfidf,clarify,0.2445,,same_muscle_daily|train_while_sore|rest_day_activity,0,0,1.0,1.0,1.0,1
+tfidf,T27,negation,en,Cardio workouts with no jumping for dorm rooms,low_impact_home,faq_tfidf,fallback,0.1769,,cardio_or_weights_first|no_pain_no_gain|moderate_vs_vigorous,0,0,0.0,0.0,0.0,1
+tfidf,T35,out_of_scope,en,How many calories are in a plate of nasi lemak?,,faq_tfidf,clarify,0.2048,,muscle_into_fat|spot_reduction|sweat_fat,0,0,,,,1

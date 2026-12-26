@@ -1,7 +1,8 @@
-"""3-layer hybrid workout chatbot powered by Kaggle 600K+ programs + curated FAQs."""
+"""Hybrid workout chatbot powered by Kaggle 600K+ programs + curated FAQs."""
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from typing import Any, Literal
@@ -10,16 +11,39 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.pipeline import FeatureUnion
 
-from src.preprocess import expand_for_tfidf, normalize_basic, prepare_for_embedding
+from src.preprocess import (
+    content_words,
+    detect_language,
+    expand_for_tfidf,
+    normalize_basic,
+    prepare_for_embedding,
+)
 
 DEFAULT_EMBED_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
-# Starting thresholds — TUNE on data/dev_set.csv, NEVER on data/test_set.csv
-SBERT_HIGH = 0.78
-SBERT_LOW = 0.45
-TFIDF_HIGH = 0.45
-TFIDF_LOW = 0.20   
+# Confidence thresholds are chosen by `python -m src.tune` on data/dev_set.csv
+# and saved here. Never tune them on data/test_set.csv.
+THRESHOLDS_PATH = Path("data/thresholds.json")
+DEFAULT_THRESHOLDS = {
+    "sbert": {"high": 0.60, "low": 0.40},
+    "tfidf": {"high": 0.30, "low": 0.15},
+}
+
+
+def load_thresholds(mode: str) -> tuple[float, float]:
+    values = dict(DEFAULT_THRESHOLDS[mode])
+    if THRESHOLDS_PATH.exists():
+        values.update(json.loads(THRESHOLDS_PATH.read_text(encoding="utf-8")).get(mode, {}))
+    return float(values["high"]), float(values["low"])
+
+
+_BODY = (
+    r"(knees?|back|joints?|shoulders?|ankles?|wrists?|elbows?|hips?|neck|chest|"
+    r"lutut|belakang|sendi|bahu|buku lali|pergelangan|siku|pinggul|leher|dada|jantung)"
+)
+_PAIN = r"(hurts?|hurting|pain|painful|sakit)"
 
 SAFETY_REGEX = re.compile(
     r"\b("
@@ -29,7 +53,14 @@ SAFETY_REGEX = re.compile(
     r"swell(ed|ing|s)?|bengkak|injur(y|ed|ies)|kecederaan|fracture|torn|"
     r"diagnos(e|is)|prescrib(e|ed|ing)|medicine|medication|painkillers?|steroids?|ubat|"
     r"pregnant|pregnancy|mengandung|hamil|heart condition|diabetes|asthma|slipped disc|"
-    r"eating disorder|anorexi\w*|bulimi\w*|starv(e|ing)"
+    r"eating disorder|anorexi\w*|bulimi\w*|starv(e|ing)|"
+    r"sprain(ed|s)?|terseliuh|cedera|patah tulang|"
+    r"twisted my|pass(ed|ing)? out|black(ed|ing)? out|pitam|numb(ness)?|kebas|"
+    r"(tight(ness)?|ketat)\W+(?:\w+\W+){0,3}?(chest|dada)|(chest|dada)\W+(?:\w+\W+){0,3}?(tight(ness)?|ketat)|"
+    # a body part and a pain word within three words of each other, in either order
+    + _BODY + r"\W+(?:\w+\W+){0,3}?" + _PAIN + r"|"
+    + _PAIN + r"\W+(?:\w+\W+){0,3}?" + _BODY +
+    r""
     r")\b",
     flags=re.IGNORECASE,
 )
@@ -49,7 +80,7 @@ LEVEL_KEYWORDS = {
 GOAL_KEYWORDS = {
     "muscle": ["muscle", "hypertrophy", "build muscle", "gain mass", "size", "otot", "bulking", "bodybuilding", "powerbuilding"],
     "strength": ["strength", "stronger", "powerlifting", "kuat", "kekuatan"],
-    "fat": ["fat loss", "fat", "lose weight", "weight loss", "weight lose", "lose fat", "cut", "lean", "kurus", "turun berat", "berat badan"],
+    "fat": ["fat loss", "fat", "lose weight", "weight loss", "weight lose", "lose fat", "cut", "lean", "kurus", "turun berat", "kurangkan berat"],
     "endurance": ["endurance", "stamina", "conditioning", "cardio", "kardio"],
     "athletic": ["athletic", "explosive", "sport", "sukan"],
     "bodyweight": ["calisthenics", "bodyweight", "berat badan"],
@@ -81,9 +112,43 @@ EXPLICIT_PLAN_NOUN_REGEX = re.compile(
     r"\b(program|plan|routine|schedule|split|pelan|rutin|jadual)\b",
     flags=re.IGNORECASE,
 )
-AMBIGUOUS_SHORT = {
-    "workout", "what workout", "program", "routine", "exercise",
-    "senaman", "jadual", "gym", "fitness",
+# A message of one to three words that are all this vague gets a clarifying question.
+VAGUE_WORDS = {
+    "workout", "what", "program", "routine", "exercise", "plan", "help", "me",
+    "senaman", "jadual", "pelan", "tolong", "gym", "gim", "fitness",
+}
+# Question wording: the user wants an explanation, not a program.
+QUESTION_FORM_REGEX = re.compile(
+    r"\b(what|why|how|when|who|which|should|is it|is|are|can i|could i|does|do i|will|"
+    r"apa|apakah|adakah|kenapa|mengapa|bagaimana|macam mana|berapa|bila|siapa|"
+    r"perlukah|perlu ke|patut|patutkah|boleh|bolehkah)\b",
+    flags=re.IGNORECASE,
+)
+# A message that opens this way asks for an explanation even if it later says
+# "recommend" or "nak" ("How much cardio does WHO recommend?").
+EXPLAIN_START_REGEX = re.compile(
+    r"^\W*(what|why|how|when|who|apa|apakah|kenapa|mengapa|bagaimana|macam mana|berapa|bila)\b",
+    flags=re.IGNORECASE,
+)
+DIET_REGEX = re.compile(r"\b(diet|meal|nutrition|makanan|pemakanan)\b", flags=re.IGNORECASE)
+# Request wording: the user wants the bot to fetch a program.
+REQUEST_REGEX = re.compile(
+    r"\b(recommend|suggest|give me a|find|show me|looking for|i need|i want|"
+    r"cadangkan|carikan|berikan|saya nak|nak|saya perlukan|saya mahu)\b",
+    flags=re.IGNORECASE,
+)
+# The dataset has no impact or noise field, so these go to the FAQ layer.
+UNSUPPORTED_FILTER_REGEX = re.compile(
+    r"\b(no|without|not|tanpa|tak)\s+(jump\w*|melompat|lompat\w*)\b|\b(low.impact|impak rendah|quiet|senyap)\b",
+    flags=re.IGNORECASE,
+)
+# User goal -> goal labels that exist in the dataset. There is no fat-loss label.
+GOAL_LABELS = {
+    "muscle": "muscle|bodybuilding",
+    "strength": "powerlifting|powerbuilding",
+    "athletic": "athletics",
+    "endurance": "athletics",
+    "bodyweight": "bodyweight fitness",
 }
 
 
@@ -110,10 +175,21 @@ class HybridWorkoutChatbot:
         self.prog_df["_goal_l"] = self.prog_df["goal"].astype(str).str.lower()
         self.prog_df["_equip_l"] = self.prog_df["equipment"].astype(str).str.lower()
 
-        self.faq_tfidf = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=1)
-        self.faq_tfidf_mat = self.faq_tfidf.fit_transform(
-            [expand_for_tfidf(q) for q in self.kb_df["question"].tolist()]
-        )
+        self.high, self.low = load_thresholds(mode)
+
+        # Word n-grams catch exact terms; character n-grams catch Malay affixes
+        # (senaman / bersenam) and spelling variants.
+        # The FAQ layer matches both the question and the answer text of each entry.
+        self.faq_index = []
+        for col in ("question", "answer"):
+            vec = FeatureUnion(
+                [
+                    ("word", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)),
+                    ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)),
+                ]
+            )
+            mat = vec.fit_transform([content_words(t) for t in self.kb_df[col]])
+            self.faq_index.append((vec, mat))
         self.prog_tfidf = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=1)
         self.prog_tfidf_mat = self.prog_tfidf.fit_transform(
             [expand_for_tfidf(t) for t in self.prog_df["search_text"].tolist()]
@@ -137,6 +213,16 @@ class HybridWorkoutChatbot:
                 convert_to_numpy=True,
                 batch_size=64,
             )
+
+    def _in_language(self, row_idx: int, lang: str) -> int:
+        """Return the row of the same topic written in the user's language, if any."""
+        row = self.kb_df.iloc[row_idx]
+        if row["language"] == lang:
+            return row_idx
+        same = self.kb_df.index[
+            (self.kb_df["topic_id"] == row["topic_id"]) & (self.kb_df["language"] == lang)
+        ]
+        return int(same[0]) if len(same) else row_idx
 
     def extract_slots(self, query: str) -> dict[str, Any]:
         q_norm = normalize_basic(query)
@@ -169,19 +255,25 @@ class HybridWorkoutChatbot:
         return slots
 
     def _is_program_query(self, query: str, slots: dict[str, Any]) -> bool:
-        if CONCEPT_ONLY_REGEX.search(query) and not EXPLICIT_PLAN_NOUN_REGEX.search(query):
-            return False
-        if PROGRAM_TRIGGER_REGEX.search(query):
-            return True
+        """Route to the program layer only when the user asks for a program."""
         filled = sum(bool(slots[k]) for k in ("level", "goal", "equipment"))
-        return filled >= 2
+        has_plan_noun = bool(EXPLICIT_PLAN_NOUN_REGEX.search(query))
+        if UNSUPPORTED_FILTER_REGEX.search(query) or DIET_REGEX.search(query):
+            return False
+        if EXPLAIN_START_REGEX.search(query):
+            return has_plan_noun and filled >= 2
+        if REQUEST_REGEX.search(query) and (has_plan_noun or filled >= 1):
+            return not (CONCEPT_ONLY_REGEX.search(query) and not has_plan_noun)
+        if QUESTION_FORM_REGEX.search(query):
+            return has_plan_noun and filled >= 2
+        return (has_plan_noun and filled >= 1) or filled >= 2
 
     def _score_matrix(self, query: str, target: Literal["faq", "prog"]) -> np.ndarray:
         if self.mode == "tfidf":
             if target == "faq":
-                return cosine_similarity(
-                    self.faq_tfidf.transform([expand_for_tfidf(query)]), self.faq_tfidf_mat
-                ).ravel()
+                q_text = [content_words(query)]
+                sims = [cosine_similarity(v.transform(q_text), m).ravel() for v, m in self.faq_index]
+                return np.mean(sims, axis=0)
             return cosine_similarity(
                 self.prog_tfidf.transform([expand_for_tfidf(query)]), self.prog_tfidf_mat
             ).ravel()
@@ -217,11 +309,15 @@ class HybridWorkoutChatbot:
             if "level" in mask_keys and slots["level"]:
                 mask &= self.prog_df["_level_l"].str.contains(slots["level"], na=False)
             if "goal" in mask_keys and slots["goal"]:
-                mask &= self.prog_df["_goal_l"].str.contains(slots["goal"], na=False)
+                label = GOAL_LABELS.get(slots["goal"])
+                if label is None:  # e.g. fat loss: not a label in this dataset
+                    mask &= False
+                else:
+                    mask &= self.prog_df["_goal_l"].str.contains(label, na=False)
             if "equipment" in mask_keys and slots["equipment"]:
                 eq = slots["equipment"]
-                if eq == "bodyweight":
-                    mask &= self.prog_df["_equip_l"].str.contains("bodyweight|none|at home", na=False)
+                if eq == "bodyweight":  # the dataset calls this "At Home"
+                    mask &= self.prog_df["_equip_l"].str.contains("at home", na=False)
                 else:
                     mask &= self.prog_df["_equip_l"].str.contains(eq, na=False)
             if "max_weeks" in mask_keys and slots["max_weeks"]:
@@ -236,6 +332,7 @@ class HybridWorkoutChatbot:
             ["level", "goal", "equipment", "max_weeks", "max_time"],
             ["level", "goal", "equipment"],
             ["level", "equipment"],
+            ["equipment"],
             ["level", "goal"],
             ["level"],
             [],
@@ -281,7 +378,11 @@ class HybridWorkoutChatbot:
         best = top_programs[0]
         filter_note = ", ".join(f"{k}={slots[k]}" for k in used_filters) or "semantic match"
         relax_txt = (
-            " (I relaxed a strict constraint because no exact match existed.)" if relaxed else ""
+            " (No program matched every detail, so I relaxed: "
+            + ", ".join(k for k in tiers[0] if slots.get(k) is not None and k not in used_filters)
+            + ".)"
+            if relaxed
+            else ""
         )
         answer_lines = [
             f"Here are the **top {len(top_programs)} matching workout programs** "
@@ -342,7 +443,8 @@ class HybridWorkoutChatbot:
                 "top_programs": [],
             }
 
-        if q_norm in AMBIGUOUS_SHORT:
+        words = q_norm.split()
+        if len(words) <= 3 and all(w in VAGUE_WORDS for w in words):
             return {
                 "layer": "clarify_gate",
                 "status": "clarify",
@@ -370,22 +472,24 @@ class HybridWorkoutChatbot:
         scores = self._score_matrix(q_clean, "faq")
         ranked_idx = np.argsort(scores)[::-1]
 
+        # Rank distinct topics; each topic has an English and a Malay version.
+        lang = detect_language(q_clean)
+        top_k_topics: list[str] = []
         top_k_intents: list[str] = []
         top_rows: list[int] = []
         for idx in ranked_idx:
-            intent = str(self.kb_df.iloc[int(idx)]["intent"])
-            if intent not in top_k_intents:
-                top_k_intents.append(intent)
-                top_rows.append(int(idx))
-            if len(top_k_intents) == 3:
+            row = self.kb_df.iloc[int(idx)]
+            if row["topic_id"] in top_k_topics:
+                continue
+            top_k_topics.append(str(row["topic_id"]))
+            top_k_intents.append(str(row["intent"]))
+            top_rows.append(self._in_language(int(idx), lang))
+            if len(top_k_topics) == 3:
                 break
 
-        best_idx = int(ranked_idx[0])
-        best_score = float(scores[best_idx])
-        best_row = self.kb_df.iloc[best_idx]
-
-        high = SBERT_HIGH if self.mode == "sbert" else TFIDF_HIGH
-        low = SBERT_LOW if self.mode == "sbert" else TFIDF_LOW
+        best_score = float(scores[int(ranked_idx[0])])
+        best_row = self.kb_df.iloc[top_rows[0]]
+        high, low = self.high, self.low
 
         if best_score >= high:
             return {
@@ -398,6 +502,7 @@ class HybridWorkoutChatbot:
                 "source_ref": str(best_row["source_ref"]),
                 "candidates": [],
                 "top_k_intents": top_k_intents,
+                "top_k_topics": top_k_topics,
                 "top_programs": [],
             }
 
@@ -410,8 +515,9 @@ class HybridWorkoutChatbot:
                 "score": round(best_score, 4),
                 "source_name": "WorkoutMate MY",
                 "source_ref": "Medium-confidence clarification",
-                "candidates": [str(self.kb_df.iloc[r]["question"]) for r in top_rows[:3]],
+                "candidates": [str(self.kb_df.iloc[r]["question"]) for r in top_rows],
                 "top_k_intents": top_k_intents,
+                "top_k_topics": top_k_topics,
                 "top_programs": [],
             }
 
@@ -429,6 +535,7 @@ class HybridWorkoutChatbot:
             "source_ref": "Out-of-scope fallback",
             "candidates": [],
             "top_k_intents": top_k_intents,
+                "top_k_topics": top_k_topics,
             "top_programs": [],
         }
     
@@ -454,4 +561,5 @@ class HybridWorkoutChatbot:
             )
             return resp.text.strip() if resp.text else None
         except Exception as e:
-            return f"*(Gemini fallback error: {e})*"
+            print(f"Gemini fallback unavailable: {e}")
+            return None

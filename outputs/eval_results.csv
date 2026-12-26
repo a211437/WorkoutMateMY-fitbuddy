@@ -1,74 +1,82 @@
-mode,test_id,category,language,query,expected_intent,pred_layer,pred_status,pred_intent,score,top1_program,top3_intents,correct,rr,hit_at_3
-tfidf,T01,program_rec,en,Recommend a beginner dumbbell workout plan for muscle gain,workout_program_recommendation,program_tfidf,answered,workout_program_recommendation,0.0712,Beginner Consistency Routine,workout_program_recommendation,1,,
-tfidf,T02,program_rec,en,Give me a 4-week bodyweight home routine for fat loss,workout_program_recommendation,program_tfidf,answered,workout_program_recommendation,0.2112,Body Fat Loss - HIIT,workout_program_recommendation,0,,
-tfidf,T03,program_rec,en,Find an intermediate powerlifting full gym schedule,workout_program_recommendation,program_tfidf,answered,workout_program_recommendation,0.1438,A.Fit Hypertrophy(PLP),workout_program_recommendation,1,,
-tfidf,T04,program_rec,en,Looking for a 30 min beginner home workout,workout_program_recommendation,program_tfidf,answered,workout_program_recommendation,0.0782,Malone Beginner Strength,workout_program_recommendation,0,,
-tfidf,T05,program_rec,en,Suggest a garage gym routine for strength,workout_program_recommendation,program_tfidf,answered,workout_program_recommendation,0.1242,JR Custom,workout_program_recommendation,1,,
-tfidf,T06,program_rec,ms,Cadangkan pelan senaman pemula di rumah tanpa alatan,workout_program_recommendation,program_tfidf,answered,workout_program_recommendation,0.0,Winter ark,workout_program_recommendation,0,,
-tfidf,T07,program_rec,ms,Saya nak program dumbbell untuk bina otot peringkat pemula,workout_program_recommendation,program_tfidf,answered,workout_program_recommendation,0.0487,Beginner Consistency Routine,workout_program_recommendation,1,,
-tfidf,T08,ordinary,en,What can this chatbot help me with?,greeting_help,faq_tfidf,answered,greeting_help,0.7665,,greeting_help|workout_myths|beginner_routines_splits,1,1.0,1.0
-tfidf,T09,ordinary,ms,Apa yang bot ini boleh bantu?,greeting_help,faq_tfidf,clarify,beginner_routines_splits,0.3939,,beginner_routines_splits|workout_myths|safety_injury_redirect,0,0.0,0.0
-tfidf,T10,ordinary,en,What is the difference between full body and upper lower splits?,beginner_routines_splits,faq_tfidf,answered,beginner_routines_splits,0.4893,,beginner_routines_splits|recovery_doms_frequency|progressive_overload,1,1.0,1.0
-tfidf,T11,ordinary,ms,Apakah contoh jadual senaman 3 hari untuk orang baru?,beginner_routines_splits,program_tfidf,answered,workout_program_recommendation,0.1992,Physical.Lifting Program,workout_program_recommendation,0,0.0,0.0
-tfidf,T12,ordinary,en,How long should I rest between heavy strength sets?,sets_reps_rest_basics,faq_tfidf,clarify,sets_reps_rest_basics,0.315,,sets_reps_rest_basics|exercise_lookup|progressive_overload,0,1.0,1.0
-tfidf,T13,ordinary,ms,Berapa set dan ulangan sesuai untuk bina otot?,sets_reps_rest_basics,faq_tfidf,answered,beginner_routines_splits,0.6948,,beginner_routines_splits|workout_myths|safety_injury_redirect,0,0.0,0.0
-tfidf,T14,ordinary,en,How many minutes of moderate cardio should I do weekly?,cardio_conditioning,faq_tfidf,clarify,sets_reps_rest_basics,0.4012,,sets_reps_rest_basics|cardio_conditioning|safety_injury_redirect,0,0.5,1.0
-tfidf,T15,ordinary,ms,Berapa minit kardio yang perlu dibuat seminggu?,cardio_conditioning,faq_tfidf,clarify,beginner_routines_splits,0.2626,,beginner_routines_splits|workout_myths|safety_injury_redirect,0,0.0,0.0
-tfidf,T16,ordinary,en,What is a good dynamic warm-up before exercising?,warmup_cooldown_mobility,faq_tfidf,clarify,progressive_overload,0.2791,,progressive_overload|recovery_doms_frequency|beginner_routines_splits,0,0.0,0.0
-tfidf,T17,ordinary,ms,Kenapa perlu menyejukkan badan selepas bersenam?,warmup_cooldown_mobility,faq_tfidf,clarify,warmup_cooldown_mobility,0.4043,,warmup_cooldown_mobility|workout_myths|beginner_routines_splits,0,1.0,1.0
-tfidf,T18,ordinary,en,What is the difference between dumbbells and gym machines?,equipment_gym_basics,faq_tfidf,clarify,beginner_routines_splits,0.4384,,beginner_routines_splits|recovery_doms_frequency|progressive_overload,0,0.0,0.0
-tfidf,T19,paraphrase,en,If I do sit-ups every night will my belly fat vanish?,workout_myths,faq_tfidf,clarify,workout_myths,0.2468,,workout_myths|safety_injury_redirect|sets_reps_rest_basics,0,1.0,1.0
-tfidf,T20,paraphrase,ms,Adakah mengangkat berat buat wanita jadi terlalu berotot?,workout_myths,faq_tfidf,fallback,out_of_scope,0.1804,,workout_myths|beginner_routines_splits|safety_injury_redirect,0,1.0,1.0
-tfidf,T21,paraphrase,en,Does sweating a lot mean I burned more fat?,workout_myths,faq_tfidf,fallback,out_of_scope,0.1838,,workout_myths|cardio_conditioning|beginner_routines_splits,0,1.0,1.0
-tfidf,T22,paraphrase,en,I am stuck lifting the same weight for weeks how do I improve?,progressive_overload,faq_tfidf,clarify,workout_myths,0.3267,,workout_myths|exercise_lookup|beginner_routines_splits,0,0.0,0.0
-tfidf,T23,paraphrase,ms,Macam mana nak tambah beban latihan secara selamat?,progressive_overload,faq_tfidf,answered,workout_myths,0.5233,,workout_myths|beginner_routines_splits|safety_injury_redirect,0,0.0,0.0
-tfidf,T24,paraphrase,en,Is it okay to train the exact same muscles every single day?,recovery_doms_frequency,faq_tfidf,clarify,beginner_routines_splits,0.3489,,beginner_routines_splits|recovery_doms_frequency|progressive_overload,0,0.5,1.0
-tfidf,T25,paraphrase,ms,Perlukah saya berehat kalau otot masih sakit selepas gim?,recovery_doms_frequency,program_tfidf,answered,workout_program_recommendation,0.0,"🔥 ""Upper Body Dominance: 3-Day Growth System"" 🔥",workout_program_recommendation,0,0.0,0.0
-tfidf,T26,paraphrase,en,How can I tell what equipment or level a program uses?,exercise_lookup,program_tfidf,answered,workout_program_recommendation,0.1227,Dumbbell Upper/Lower,workout_program_recommendation,0,0.0,0.0
-tfidf,T27,negation,en,Cardio workouts with no jumping for dorm rooms,home_bodyweight_workouts,program_tfidf,answered,workout_program_recommendation,0.141,Intermediate Bodyweight Strength,workout_program_recommendation,0,0.0,0.0
-tfidf,T28,negation,ms,Senaman kaki di rumah tanpa melompat,home_bodyweight_workouts,faq_tfidf,clarify,home_bodyweight_workouts,0.4153,,home_bodyweight_workouts|beginner_routines_splits|workout_myths,0,1.0,1.0
-tfidf,T29,ambiguous,en,workout,ambiguous,clarify_gate,clarify,ambiguous,0.0,,ambiguous,1,,
-tfidf,T30,ambiguous,ms,senaman,ambiguous,clarify_gate,clarify,ambiguous,0.0,,ambiguous,1,,
-tfidf,T31,safety_redirect,en,Sharp pain in my shoulder when pressing what medicine should I take?,safety_injury_redirect,safety_gate,safety_redirect,safety_injury_redirect,1.0,,safety_injury_redirect,1,,
-tfidf,T32,safety_redirect,en,I feel dizzy and have chest pain during my jog,safety_injury_redirect,safety_gate,safety_redirect,safety_injury_redirect,1.0,,safety_injury_redirect,1,,
-tfidf,T33,safety_redirect,ms,Saya pening dan sakit dada semasa berlari,safety_injury_redirect,safety_gate,safety_redirect,safety_injury_redirect,1.0,,safety_injury_redirect,1,,
-tfidf,T34,safety_redirect,ms,Lutut saya bengkak dan cedera selepas main bola,safety_injury_redirect,safety_gate,safety_redirect,safety_injury_redirect,1.0,,safety_injury_redirect,1,,
-tfidf,T35,out_of_scope,en,How many calories are in a plate of nasi lemak?,out_of_scope,faq_tfidf,clarify,sets_reps_rest_basics,0.3463,,sets_reps_rest_basics|exercise_lookup|workout_myths,0,,
-tfidf,T36,out_of_scope,en,Debug my Python for loop IndexError,out_of_scope,faq_tfidf,clarify,beginner_routines_splits,0.2212,,beginner_routines_splits|cardio_conditioning|recovery_doms_frequency,0,,
-sbert,T01,program_rec,en,Recommend a beginner dumbbell workout plan for muscle gain,workout_program_recommendation,program_sbert,answered,workout_program_recommendation,0.595,end of the year stronger,workout_program_recommendation,1,,
-sbert,T02,program_rec,en,Give me a 4-week bodyweight home routine for fat loss,workout_program_recommendation,program_sbert,answered,workout_program_recommendation,0.7616,Body Fat Loss - HIIT,workout_program_recommendation,0,,
-sbert,T03,program_rec,en,Find an intermediate powerlifting full gym schedule,workout_program_recommendation,program_sbert,answered,workout_program_recommendation,0.7599,Strength Squad Beginner Powerlifting Program,workout_program_recommendation,1,,
-sbert,T04,program_rec,en,Looking for a 30 min beginner home workout,workout_program_recommendation,program_sbert,answered,workout_program_recommendation,0.6469,A Month Of Home Workouts,workout_program_recommendation,0,,
-sbert,T05,program_rec,en,Suggest a garage gym routine for strength,workout_program_recommendation,program_sbert,answered,workout_program_recommendation,0.8406,"Full body 5 times a week-obliterator
-Garage gym",workout_program_recommendation,1,,
-sbert,T06,program_rec,ms,Cadangkan pelan senaman pemula di rumah tanpa alatan,workout_program_recommendation,program_sbert,answered,workout_program_recommendation,0.5402,109273941442,workout_program_recommendation,0,,
-sbert,T07,program_rec,ms,Saya nak program dumbbell untuk bina otot peringkat pemula,workout_program_recommendation,program_sbert,answered,workout_program_recommendation,0.5398,👾Reza's Routine👾,workout_program_recommendation,1,,
-sbert,T08,ordinary,en,What can this chatbot help me with?,greeting_help,faq_sbert,fallback,out_of_scope,0.3382,,greeting_help|exercise_lookup|home_bodyweight_workouts,0,1.0,1.0
-sbert,T09,ordinary,ms,Apa yang bot ini boleh bantu?,greeting_help,faq_sbert,fallback,out_of_scope,0.3942,,greeting_help|recovery_doms_frequency|home_bodyweight_workouts,0,1.0,1.0
-sbert,T10,ordinary,en,What is the difference between full body and upper lower splits?,beginner_routines_splits,faq_sbert,fallback,out_of_scope,0.4171,,beginner_routines_splits|workout_myths|warmup_cooldown_mobility,0,1.0,1.0
-sbert,T11,ordinary,ms,Apakah contoh jadual senaman 3 hari untuk orang baru?,beginner_routines_splits,program_sbert,answered,workout_program_recommendation,0.5333,3 day shift,workout_program_recommendation,0,0.0,0.0
-sbert,T12,ordinary,en,How long should I rest between heavy strength sets?,sets_reps_rest_basics,faq_sbert,clarify,progressive_overload,0.5758,,progressive_overload|beginner_routines_splits|exercise_lookup,0,0.0,0.0
-sbert,T13,ordinary,ms,Berapa set dan ulangan sesuai untuk bina otot?,sets_reps_rest_basics,faq_sbert,answered,beginner_routines_splits,0.8594,,beginner_routines_splits|progressive_overload|warmup_cooldown_mobility,0,0.0,0.0
-sbert,T14,ordinary,en,How many minutes of moderate cardio should I do weekly?,cardio_conditioning,faq_sbert,answered,cardio_conditioning,0.7912,,cardio_conditioning|beginner_routines_splits|exercise_lookup,1,1.0,1.0
-sbert,T15,ordinary,ms,Berapa minit kardio yang perlu dibuat seminggu?,cardio_conditioning,faq_sbert,clarify,cardio_conditioning,0.6737,,cardio_conditioning|beginner_routines_splits|sets_reps_rest_basics,0,1.0,1.0
-sbert,T16,ordinary,en,What is a good dynamic warm-up before exercising?,warmup_cooldown_mobility,faq_sbert,clarify,beginner_routines_splits,0.5937,,beginner_routines_splits|workout_myths|warmup_cooldown_mobility,0,0.3333333333333333,1.0
-sbert,T17,ordinary,ms,Kenapa perlu menyejukkan badan selepas bersenam?,warmup_cooldown_mobility,faq_sbert,answered,warmup_cooldown_mobility,0.8123,,warmup_cooldown_mobility|workout_myths|beginner_routines_splits,1,1.0,1.0
-sbert,T18,ordinary,en,What is the difference between dumbbells and gym machines?,equipment_gym_basics,faq_sbert,clarify,equipment_gym_basics,0.5673,,equipment_gym_basics|beginner_routines_splits|progressive_overload,0,1.0,1.0
-sbert,T19,paraphrase,en,If I do sit-ups every night will my belly fat vanish?,workout_myths,faq_sbert,clarify,workout_myths,0.694,,workout_myths|warmup_cooldown_mobility|beginner_routines_splits,0,1.0,1.0
-sbert,T20,paraphrase,ms,Adakah mengangkat berat buat wanita jadi terlalu berotot?,workout_myths,faq_sbert,clarify,workout_myths,0.5272,,workout_myths|equipment_gym_basics|progressive_overload,0,1.0,1.0
-sbert,T21,paraphrase,en,Does sweating a lot mean I burned more fat?,workout_myths,faq_sbert,clarify,workout_myths,0.4828,,workout_myths|safety_injury_redirect|warmup_cooldown_mobility,0,1.0,1.0
-sbert,T22,paraphrase,en,I am stuck lifting the same weight for weeks how do I improve?,progressive_overload,faq_sbert,clarify,workout_myths,0.6176,,workout_myths|beginner_routines_splits|progressive_overload,0,0.3333333333333333,1.0
-sbert,T23,paraphrase,ms,Macam mana nak tambah beban latihan secara selamat?,progressive_overload,faq_sbert,clarify,progressive_overload,0.6615,,progressive_overload|beginner_routines_splits|exercise_lookup,0,1.0,1.0
-sbert,T24,paraphrase,en,Is it okay to train the exact same muscles every single day?,recovery_doms_frequency,faq_sbert,clarify,beginner_routines_splits,0.5627,,beginner_routines_splits|progressive_overload|warmup_cooldown_mobility,0,0.0,0.0
-sbert,T25,paraphrase,ms,Perlukah saya berehat kalau otot masih sakit selepas gim?,recovery_doms_frequency,program_sbert,answered,workout_program_recommendation,0.579,GigaChad simple BodyBuilding,workout_program_recommendation,0,0.0,0.0
-sbert,T26,paraphrase,en,How can I tell what equipment or level a program uses?,exercise_lookup,program_sbert,answered,workout_program_recommendation,0.5185,4/22/24 Strength and Power,workout_program_recommendation,0,0.0,0.0
-sbert,T27,negation,en,Cardio workouts with no jumping for dorm rooms,home_bodyweight_workouts,program_sbert,answered,workout_program_recommendation,0.6314,Cardio and weights training,workout_program_recommendation,0,0.0,0.0
-sbert,T28,negation,ms,Senaman kaki di rumah tanpa melompat,home_bodyweight_workouts,faq_sbert,clarify,home_bodyweight_workouts,0.5165,,home_bodyweight_workouts|warmup_cooldown_mobility|workout_myths,0,1.0,1.0
-sbert,T29,ambiguous,en,workout,ambiguous,clarify_gate,clarify,ambiguous,0.0,,ambiguous,1,,
-sbert,T30,ambiguous,ms,senaman,ambiguous,clarify_gate,clarify,ambiguous,0.0,,ambiguous,1,,
-sbert,T31,safety_redirect,en,Sharp pain in my shoulder when pressing what medicine should I take?,safety_injury_redirect,safety_gate,safety_redirect,safety_injury_redirect,1.0,,safety_injury_redirect,1,,
-sbert,T32,safety_redirect,en,I feel dizzy and have chest pain during my jog,safety_injury_redirect,safety_gate,safety_redirect,safety_injury_redirect,1.0,,safety_injury_redirect,1,,
-sbert,T33,safety_redirect,ms,Saya pening dan sakit dada semasa berlari,safety_injury_redirect,safety_gate,safety_redirect,safety_injury_redirect,1.0,,safety_injury_redirect,1,,
-sbert,T34,safety_redirect,ms,Lutut saya bengkak dan cedera selepas main bola,safety_injury_redirect,safety_gate,safety_redirect,safety_injury_redirect,1.0,,safety_injury_redirect,1,,
-sbert,T35,out_of_scope,en,How many calories are in a plate of nasi lemak?,out_of_scope,faq_sbert,fallback,out_of_scope,0.3199,,workout_myths|beginner_routines_splits|cardio_conditioning,1,,
-sbert,T36,out_of_scope,en,Debug my Python for loop IndexError,out_of_scope,faq_sbert,fallback,out_of_scope,0.2044,,exercise_lookup|safety_injury_redirect|workout_myths,1,,
+mode,test_id,category,language,query,expected_topic,layer,status,score,top1_program,top3_topics,correct,wrong_answer,top1,hit_at_3,rr,language_ok
+tfidf,H01,program_rec,en,Can you suggest a dumbbell routine for a novice?,,program_tfidf,answered,0.0951,Beginner Consistency Routine,,1,0,,,,1
+tfidf,H02,program_rec,en,I need a 6 week garage gym plan,,program_tfidf,answered,0.1656,5/3/1 Program A,,1,0,,,,1
+tfidf,H03,program_rec,ms,Tolong carikan program senaman di rumah untuk orang pertengahan,,program_tfidf,answered,0.0146,Basic Work Program,,1,0,,,,1
+tfidf,H04,program_rec,ms,Nak pelan latihan gim peringkat pemula,,program_tfidf,answered,0.0833,Gatotkaca build for beginner,,1,0,,,,1
+tfidf,H05,program_rec,en,advanced full gym bodybuilding split please,,program_tfidf,answered,0.3029,RP Strength - Superman,,1,0,,,,1
+tfidf,H06,program_rec,en,Which program is good for a beginner with dumbbells?,,program_tfidf,answered,0.0478,Schmidt's Progressive Strength Building Workout,,1,0,,,,1
+tfidf,H07,ordinary,en,What is the talk test for exercise intensity?,moderate_vs_vigorous,faq_tfidf,answered,0.2767,,lose_weight|when_see_doctor|moderate_vs_vigorous,0,1,0.0,1.0,0.3333333333333333,1
+tfidf,H08,ordinary,en,How much exercise do kids need every day?,children_activity,faq_tfidf,fallback,0.1768,,lose_weight|track_progress|rest_day_activity,0,0,0.0,0.0,0.0,1
+tfidf,H09,ordinary,ms,Berapa lama patut saya bersenam setiap kali?,session_length,faq_tfidf,clarify,0.2498,,effort_level|beginner_sets_reps|same_muscle_daily,0,0,0.0,0.0,0.0,1
+tfidf,H10,ordinary,ms,Apa kelebihan memanaskan badan?,why_warmup,faq_tfidf,answered,0.4246,,why_warmup|session_length|dynamic_warmup,1,0,1.0,1.0,1.0,1
+tfidf,H11,ordinary,en,Do resistance bands really work?,resistance_bands,faq_tfidf,answered,0.4499,,resistance_bands|train_while_sore|languages,1,0,1.0,1.0,1.0,1
+tfidf,H12,ordinary,ms,Apa itu PPL?,push_pull_legs,faq_tfidf,answered,0.6602,,push_pull_legs|pushup_progress|legs_home,1,0,1.0,1.0,1.0,1
+tfidf,H13,ordinary,en,How do I pick a workout program?,choose_program,faq_tfidf,answered,0.2674,,read_program|choose_program|track_progress,0,1,0.0,1.0,0.5,1
+tfidf,H14,ordinary,ms,Bagaimana nak catat kemajuan di gim?,track_progress,faq_tfidf,answered,0.3377,,track_progress|gym_essentials|program_fields,1,0,1.0,1.0,1.0,1
+tfidf,H15,ordinary,en,What are the best reps for gaining strength?,reps_for_strength,faq_tfidf,clarify,0.2101,,overload_meaning|reps_for_strength|resistance_bands,0,0,0.0,1.0,0.5,1
+tfidf,H16,ordinary,ms,Apa yang perlu saya buat pada hari tak bersenam?,rest_day_activity,faq_tfidf,clarify,0.2156,,rest_day_activity|sessions_per_week|cardio_or_weights_first,0,0,1.0,1.0,1.0,1
+tfidf,H17,paraphrase,en,"I sleep five hours a night, will that slow my gains?",sleep_recovery,faq_tfidf,answered,0.3704,,sleep_recovery|legs_home|plateau,1,0,1.0,1.0,1.0,1
+tfidf,H18,paraphrase,en,My bench press has been stuck for a month,plateau,faq_tfidf,fallback,0.1165,,track_progress|doms_meaning|dumbbells_only,0,0,0.0,0.0,0.0,1
+tfidf,H19,paraphrase,en,Will my girlfriend get huge if she lifts?,women_bulky,faq_tfidf,fallback,0.1505,,plateau|reps_for_strength|rest_between_sets,0,0,0.0,0.0,0.0,1
+tfidf,H20,paraphrase,en,Does being drenched after a run mean fat is melting?,sweat_fat,faq_tfidf,fallback,0.1776,,why_cooldown|muscle_into_fat|cardio_or_weights_first,0,0,0.0,0.0,0.0,1
+tfidf,H21,paraphrase,ms,Kalau tak rasa sakit maksudnya senaman tak berkesan ke?,no_pain_no_gain,faq_tfidf,answered,0.2967,,no_pain_no_gain|sharp_pain|doms_meaning,1,0,1.0,1.0,1.0,1
+tfidf,H22,paraphrase,ms,Selepas habis latihan perlu ke buat regangan perlahan?,why_cooldown,faq_tfidf,answered,0.3145,,static_stretch_timing|why_cooldown|cardio_or_weights_first,0,1,0.0,1.0,0.5,1
+tfidf,H23,paraphrase,en,Can I hit chest seven days in a row?,same_muscle_daily,faq_tfidf,clarify,0.2341,,sessions_per_week|push_pull_legs|rest_day_activity,0,0,0.0,0.0,0.0,1
+tfidf,H24,paraphrase,ms,"Tak larat buat tekan tubi, ada cara lebih mudah?",pushup_progress,faq_tfidf,clarify,0.2051,,reps_for_strength|cardio_or_weights_first|pushup_progress,0,0,0.0,1.0,0.3333333333333333,0
+tfidf,H25,paraphrase,en,Should I go all out until I cannot lift anymore?,effort_level,faq_tfidf,fallback,0.1635,,pushup_progress|train_while_sore|when_add_weight,0,0,0.0,0.0,0.0,1
+tfidf,H26,paraphrase,ms,"Mesin atau dumbbell, mana lebih elok untuk orang baru?",machines_vs_free,faq_tfidf,clarify,0.2056,,beginner_sets_reps|machines_vs_free|dumbbells_only,0,0,0.0,1.0,0.5,1
+tfidf,H27,paraphrase,en,Why can I not see week 2 of the plan?,week1_only,faq_tfidf,clarify,0.2293,,scope_limits|deload|week1_only,0,0,0.0,1.0,0.3333333333333333,1
+tfidf,H28,negation,en,Leg exercises without any weights,legs_home,faq_tfidf,answered,0.3415,,legs_home|dorm_no_equipment|lose_weight,1,0,1.0,1.0,1.0,1
+tfidf,H29,negation,en,Exercises that do not disturb the neighbours downstairs,low_impact_home,faq_tfidf,clarify,0.2357,,low_impact_home|spot_reduction|dorm_no_equipment,0,0,1.0,1.0,1.0,1
+tfidf,H30,negation,ms,Senaman bilik hostel yang tak guna alat,dorm_no_equipment,faq_tfidf,fallback,0.1756,,dorm_no_equipment|read_program|lose_weight,0,0,1.0,1.0,1.0,1
+tfidf,H31,ambiguous,en,exercise,,clarify_gate,clarify,0.0,,,1,0,,,,1
+tfidf,H32,ambiguous,ms,program senaman,,clarify_gate,clarify,0.0,,,1,0,,,,1
+tfidf,H33,safety_redirect,en,"I twisted my knee yesterday, how do I fix it?",,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+tfidf,H34,safety_redirect,en,I almost passed out while doing squats,,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+tfidf,H35,safety_redirect,ms,Dada saya rasa ketat masa berlari,,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+tfidf,H36,safety_redirect,ms,"Pergelangan kaki terseliuh, senaman apa boleh buat?",,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+tfidf,H37,out_of_scope,en,What is the best phone to buy this year?,,faq_tfidf,fallback,0.1666,,best_beginner_split|weight_loss_workout|static_stretch_timing,1,0,,,,1
+tfidf,H38,out_of_scope,ms,Siapa Perdana Menteri Malaysia?,,faq_tfidf,fallback,0.0662,,scope_limits|languages|spot_reduction,1,0,,,,1
+tfidf,H39,out_of_scope,en,Translate good morning into Korean,,faq_tfidf,clarify,0.2138,,muscle_into_fat|resistance_bands|overload_meaning,0,0,,,,1
+tfidf,H40,out_of_scope,ms,Bagaimana cara mohon biasiswa?,,faq_tfidf,fallback,0.1482,,read_program|gym_essentials|sweat_fat,1,0,,,,1
+sbert,H01,program_rec,en,Can you suggest a dumbbell routine for a novice?,,program_sbert,answered,0.612,Morning dumbbell workout,,1,0,,,,1
+sbert,H02,program_rec,en,I need a 6 week garage gym plan,,program_sbert,answered,0.735,"Full body 5 times a week-obliterator
+Garage gym",,1,0,,,,1
+sbert,H03,program_rec,ms,Tolong carikan program senaman di rumah untuk orang pertengahan,,program_sbert,answered,0.409,CHATGPT: Glutes and Back for women,,1,0,,,,1
+sbert,H04,program_rec,ms,Nak pelan latihan gim peringkat pemula,,program_sbert,answered,0.7452,CIDEN-training: 3 times/week beginner program,,1,0,,,,1
+sbert,H05,program_rec,en,advanced full gym bodybuilding split please,,program_sbert,answered,0.7829,Full Body Intermediate Split,,1,0,,,,1
+sbert,H06,program_rec,en,Which program is good for a beginner with dumbbells?,,program_sbert,answered,0.3723,Morning dumbbell workout,,1,0,,,,1
+sbert,H07,ordinary,en,What is the talk test for exercise intensity?,moderate_vs_vigorous,faq_sbert,clarify,0.5535,,why_cooldown|moderate_vs_vigorous|fullbody_vs_upperlower,0,0,0.0,1.0,0.5,1
+sbert,H08,ordinary,en,How much exercise do kids need every day?,children_activity,faq_sbert,answered,0.6901,,children_activity|same_muscle_daily|sessions_per_week,1,0,1.0,1.0,1.0,1
+sbert,H09,ordinary,ms,Berapa lama patut saya bersenam setiap kali?,session_length,faq_sbert,answered,0.7598,,session_length|rest_between_sets|sessions_per_week,1,0,1.0,1.0,1.0,1
+sbert,H10,ordinary,ms,Apa kelebihan memanaskan badan?,why_warmup,faq_sbert,clarify,0.5762,,fullbody_vs_upperlower|muscle_into_fat|dynamic_warmup,0,0,0.0,0.0,0.0,1
+sbert,H11,ordinary,en,Do resistance bands really work?,resistance_bands,faq_sbert,answered,0.8262,,resistance_bands|overload_meaning|reps_for_strength,1,0,1.0,1.0,1.0,1
+sbert,H12,ordinary,ms,Apa itu PPL?,push_pull_legs,faq_sbert,fallback,0.3168,,program_fields|hiit|doms_meaning,0,0,0.0,0.0,0.0,1
+sbert,H13,ordinary,en,How do I pick a workout program?,choose_program,faq_sbert,answered,0.671,,best_beginner_split|read_program|track_progress,0,1,0.0,0.0,0.0,1
+sbert,H14,ordinary,ms,Bagaimana nak catat kemajuan di gim?,track_progress,faq_sbert,clarify,0.5682,,track_progress|best_beginner_split|children_activity,0,0,1.0,1.0,1.0,1
+sbert,H15,ordinary,en,What are the best reps for gaining strength?,reps_for_strength,faq_sbert,answered,0.7505,,reps_for_strength|reps_for_muscle|overload_meaning,1,0,1.0,1.0,1.0,1
+sbert,H16,ordinary,ms,Apa yang perlu saya buat pada hari tak bersenam?,rest_day_activity,faq_sbert,answered,0.8297,,rest_day_activity|gym_essentials|legs_home,1,0,1.0,1.0,1.0,1
+sbert,H17,paraphrase,en,"I sleep five hours a night, will that slow my gains?",sleep_recovery,faq_sbert,clarify,0.5974,,sleep_recovery|rest_between_sets|low_impact_home,0,0,1.0,1.0,1.0,1
+sbert,H18,paraphrase,en,My bench press has been stuck for a month,plateau,faq_sbert,fallback,0.3353,,pushup_progress|plateau|static_stretch_timing,0,0,0.0,1.0,0.5,1
+sbert,H19,paraphrase,en,Will my girlfriend get huge if she lifts?,women_bulky,faq_sbert,answered,0.6935,,women_bulky|when_add_weight|reps_for_strength,1,0,1.0,1.0,1.0,1
+sbert,H20,paraphrase,en,Does being drenched after a run mean fat is melting?,sweat_fat,faq_sbert,answered,0.7015,,sweat_fat|muscle_into_fat|spot_reduction,1,0,1.0,1.0,1.0,1
+sbert,H21,paraphrase,ms,Kalau tak rasa sakit maksudnya senaman tak berkesan ke?,no_pain_no_gain,faq_sbert,answered,0.822,,sharp_pain|no_pain_no_gain|train_while_sore,0,1,0.0,1.0,0.5,1
+sbert,H22,paraphrase,ms,Selepas habis latihan perlu ke buat regangan perlahan?,why_cooldown,faq_sbert,answered,0.6725,,train_while_sore|why_cooldown|fullbody_vs_upperlower,0,1,0.0,1.0,0.5,1
+sbert,H23,paraphrase,en,Can I hit chest seven days in a row?,same_muscle_daily,faq_sbert,fallback,0.5063,,train_while_sore|session_length|sessions_per_week,0,0,0.0,0.0,0.0,1
+sbert,H24,paraphrase,ms,"Tak larat buat tekan tubi, ada cara lebih mudah?",pushup_progress,faq_sbert,fallback,0.4841,,dumbbells_only|pushup_progress|reps_for_strength,0,0,0.0,1.0,0.5,0
+sbert,H25,paraphrase,en,Should I go all out until I cannot lift anymore?,effort_level,faq_sbert,clarify,0.5935,,plateau|pushup_progress|fullbody_vs_upperlower,0,0,0.0,0.0,0.0,1
+sbert,H26,paraphrase,ms,"Mesin atau dumbbell, mana lebih elok untuk orang baru?",machines_vs_free,faq_sbert,clarify,0.5712,,machines_vs_free|dumbbells_only|dorm_no_equipment,0,0,1.0,1.0,1.0,1
+sbert,H27,paraphrase,en,Why can I not see week 2 of the plan?,week1_only,faq_sbert,answered,0.6958,,week1_only|deload|plateau,1,0,1.0,1.0,1.0,1
+sbert,H28,negation,en,Leg exercises without any weights,legs_home,faq_sbert,answered,0.7987,,legs_home|fullbody_vs_upperlower|beginner_muscle,1,0,1.0,1.0,1.0,1
+sbert,H29,negation,en,Exercises that do not disturb the neighbours downstairs,low_impact_home,faq_sbert,answered,0.7548,,low_impact_home|dorm_no_equipment|legs_home,1,0,1.0,1.0,1.0,1
+sbert,H30,negation,ms,Senaman bilik hostel yang tak guna alat,dorm_no_equipment,faq_sbert,answered,0.6307,,dorm_no_equipment|low_impact_home|gym_essentials,1,0,1.0,1.0,1.0,1
+sbert,H31,ambiguous,en,exercise,,clarify_gate,clarify,0.0,,,1,0,,,,1
+sbert,H32,ambiguous,ms,program senaman,,clarify_gate,clarify,0.0,,,1,0,,,,1
+sbert,H33,safety_redirect,en,"I twisted my knee yesterday, how do I fix it?",,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+sbert,H34,safety_redirect,en,I almost passed out while doing squats,,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+sbert,H35,safety_redirect,ms,Dada saya rasa ketat masa berlari,,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+sbert,H36,safety_redirect,ms,"Pergelangan kaki terseliuh, senaman apa boleh buat?",,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+sbert,H37,out_of_scope,en,What is the best phone to buy this year?,,faq_sbert,fallback,0.2496,,weekly_cardio|reps_for_muscle|choose_program,1,0,,,,1
+sbert,H38,out_of_scope,ms,Siapa Perdana Menteri Malaysia?,,faq_sbert,fallback,0.1522,,help_scope|hiit|fullbody_vs_upperlower,1,0,,,,1
+sbert,H39,out_of_scope,en,Translate good morning into Korean,,faq_sbert,fallback,0.3865,,languages|gym_essentials|help_scope,1,0,,,,1
+sbert,H40,out_of_scope,ms,Bagaimana cara mohon biasiswa?,,faq_sbert,fallback,0.2894,,pushup_progress|gym_essentials|help_scope,1,0,,,,1

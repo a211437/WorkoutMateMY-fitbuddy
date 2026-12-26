@@ -1,0 +1,12 @@
+mode,test_id,category,language,query,expected_topic,layer,status,score,top1_program,top3_topics,correct,wrong_answer,top1,hit_at_3,rr,language_ok
+tfidf,D06,paraphrase,en,How do I gradually make my workouts harder over time?,overload_meaning,faq_tfidf,fallback,0.1542,,read_program|overload_meaning|women_bulky,0,0,0.0,1.0,0.5,1
+tfidf,D08,ordinary,en,Should I stretch before or after lifting weights?,static_stretch_timing,faq_tfidf,answered,0.3223,,cardio_or_weights_first|women_bulky|static_stretch_timing,0,1,0.0,1.0,0.3333333333333333,1
+tfidf,D09,negation,en,Simple dorm workout with no equipment needed,dorm_no_equipment,faq_tfidf,clarify,0.2063,,program_fields|no_pain_no_gain|dorm_no_equipment,0,0,0.0,1.0,0.3333333333333333,1
+tfidf,D14,paraphrase,en,Is it fine to exercise while I am aching from last time?,train_while_sore,faq_tfidf,fallback,0.1633,,lose_weight|read_program|static_stretch_timing,0,0,0.0,0.0,0.0,1
+tfidf,D17,paraphrase,en,Can crunches remove the fat on my tummy?,spot_reduction,faq_tfidf,clarify,0.2189,,muscle_into_fat|spot_reduction|sweat_fat,0,0,0.0,1.0,0.5,1
+tfidf,D23,paraphrase,en,How do I know when to go heavier?,when_add_weight,faq_tfidf,fallback,0.1838,,moderate_vs_vigorous|reps_for_strength|beginner_sets_reps,0,0,0.0,0.0,0.0,1
+tfidf,D27,paraphrase,en,If I quit the gym will my muscles become fat?,muscle_into_fat,faq_tfidf,fallback,0.181,,muscle_into_fat|train_while_sore|same_muscle_daily,0,0,1.0,1.0,1.0,1
+tfidf,D29,ordinary,en,What activities are good for rest days?,rest_day_activity,faq_tfidf,answered,0.2587,,sessions_per_week|rest_day_activity|rest_between_sets,0,1,0.0,1.0,0.5,1
+tfidf,D31,ordinary,en,Who are you and what do you do?,help_scope,faq_tfidf,fallback,0.0,,when_see_doctor|no_pain_no_gain|muscle_into_fat,0,0,0.0,0.0,0.0,1
+tfidf,D32,paraphrase,ms,Boleh cakap Melayu?,languages,faq_tfidf,fallback,0.1101,,languages|help_scope|moderate_vs_vigorous,0,0,1.0,1.0,1.0,1
+tfidf,D43,out_of_scope,en,Write me an essay about climate change,,faq_tfidf,clarify,0.2434,,plateau|languages|reps_for_muscle,0,0,,,,1

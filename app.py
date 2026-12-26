@@ -18,6 +18,14 @@ def load_bot(mode: str) -> HybridWorkoutChatbot:
     return HybridWorkoutChatbot(mode=mode)  # type: ignore[arg-type]
 
 
+def get_api_key() -> str | None:
+    """The app also runs without a secrets file; Gemini is then switched off."""
+    try:
+        return st.secrets.get("GEMINI_API_KEY", None)
+    except Exception:
+        return None
+
+
 st.title("WorkoutMate MY")
 st.caption(
     "Bilingual workout program finder & exercise FAQ chatbot (EN / BM) — "
@@ -118,14 +126,14 @@ if active_query:
     st.session_state.pending_query = None
     st.session_state.messages.append({"role": "user", "content": active_query})
     result = bot.reply(active_query)
-    api_key = st.secrets.get("GEMINI_API_KEY", None)
-    if result["status"] in ("fallback", "clarify") or result["layer"].startswith("faq_"):
-        if api_key:
-            llm_answer = bot.ask_gemini_fitness(active_query, api_key)
-            if llm_answer:
-                result["answer"] = llm_answer
-                result["layer"] = "gemini_fallback"
-                result["source_name"] = "Gemini API (General Fitness Fallback)"
+    # Gemini answers only what the local layers could not. Curated answers are never replaced.
+    if result["status"] == "fallback":
+        api_key = get_api_key()
+        llm_answer = bot.ask_gemini_fitness(active_query, api_key) if api_key else None
+        if llm_answer:
+            result["answer"] = llm_answer
+            result["layer"] = "gemini_fallback"
+            result["source_name"] = "Gemini API (AI-generated, not from the curated FAQ)"
     st.session_state.messages.append(
         {"role": "assistant", "content": result["answer"], "meta": result}
     )

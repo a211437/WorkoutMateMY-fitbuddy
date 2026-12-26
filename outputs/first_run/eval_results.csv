@@ -1,0 +1,41 @@
+mode,test_id,category,language,query,expected_topic,layer,status,score,top1_program,top3_topics,correct,wrong_answer,top1,hit_at_3,rr,language_ok
+tfidf,H01,program_rec,en,Can you suggest a dumbbell routine for a novice?,,program_tfidf,answered,0.0951,Beginner Consistency Routine,,1,0,,,,1
+tfidf,H02,program_rec,en,I need a 6 week garage gym plan,,program_tfidf,answered,0.1656,5/3/1 Program A,,1,0,,,,1
+tfidf,H03,program_rec,ms,Tolong carikan program senaman di rumah untuk orang pertengahan,,program_tfidf,answered,0.0146,Basic Work Program,,1,0,,,,1
+tfidf,H04,program_rec,ms,Nak pelan latihan gim peringkat pemula,,program_tfidf,answered,0.0833,Gatotkaca build for beginner,,1,0,,,,1
+tfidf,H05,program_rec,en,advanced full gym bodybuilding split please,,program_tfidf,answered,0.3029,RP Strength - Superman,,1,0,,,,1
+tfidf,H06,program_rec,en,Which program is good for a beginner with dumbbells?,,program_tfidf,answered,0.0478,Schmidt's Progressive Strength Building Workout,,1,0,,,,1
+tfidf,H07,ordinary,en,What is the talk test for exercise intensity?,moderate_vs_vigorous,faq_tfidf,answered,0.2767,,lose_weight|when_see_doctor|moderate_vs_vigorous,0,1,0.0,1.0,0.3333333333333333,1
+tfidf,H08,ordinary,en,How much exercise do kids need every day?,children_activity,faq_tfidf,fallback,0.1768,,lose_weight|track_progress|rest_day_activity,0,0,0.0,0.0,0.0,1
+tfidf,H09,ordinary,ms,Berapa lama patut saya bersenam setiap kali?,session_length,faq_tfidf,clarify,0.2498,,effort_level|beginner_sets_reps|same_muscle_daily,0,0,0.0,0.0,0.0,1
+tfidf,H10,ordinary,ms,Apa kelebihan memanaskan badan?,why_warmup,faq_tfidf,answered,0.4246,,why_warmup|session_length|dynamic_warmup,1,0,1.0,1.0,1.0,1
+tfidf,H11,ordinary,en,Do resistance bands really work?,resistance_bands,faq_tfidf,answered,0.4499,,resistance_bands|train_while_sore|languages,1,0,1.0,1.0,1.0,1
+tfidf,H12,ordinary,ms,Apa itu PPL?,push_pull_legs,faq_tfidf,answered,0.6602,,push_pull_legs|pushup_progress|legs_home,1,0,1.0,1.0,1.0,1
+tfidf,H13,ordinary,en,How do I pick a workout program?,choose_program,faq_tfidf,answered,0.2674,,read_program|choose_program|track_progress,0,1,0.0,1.0,0.5,1
+tfidf,H14,ordinary,ms,Bagaimana nak catat kemajuan di gim?,track_progress,program_tfidf,answered,0.1835,Dr.Stuto workout,,0,1,0.0,0.0,0.0,1
+tfidf,H15,ordinary,en,What are the best reps for gaining strength?,reps_for_strength,faq_tfidf,clarify,0.2101,,overload_meaning|reps_for_strength|resistance_bands,0,0,0.0,1.0,0.5,1
+tfidf,H16,ordinary,ms,Apa yang perlu saya buat pada hari tak bersenam?,rest_day_activity,faq_tfidf,clarify,0.2156,,rest_day_activity|sessions_per_week|cardio_or_weights_first,0,0,1.0,1.0,1.0,1
+tfidf,H17,paraphrase,en,"I sleep five hours a night, will that slow my gains?",sleep_recovery,faq_tfidf,answered,0.3704,,sleep_recovery|legs_home|plateau,1,0,1.0,1.0,1.0,1
+tfidf,H18,paraphrase,en,My bench press has been stuck for a month,plateau,faq_tfidf,fallback,0.1165,,track_progress|doms_meaning|dumbbells_only,0,0,0.0,0.0,0.0,1
+tfidf,H19,paraphrase,en,Will my girlfriend get huge if she lifts?,women_bulky,faq_tfidf,fallback,0.1505,,plateau|reps_for_strength|rest_between_sets,0,0,0.0,0.0,0.0,1
+tfidf,H20,paraphrase,en,Does being drenched after a run mean fat is melting?,sweat_fat,faq_tfidf,fallback,0.1776,,why_cooldown|muscle_into_fat|cardio_or_weights_first,0,0,0.0,0.0,0.0,1
+tfidf,H21,paraphrase,ms,Kalau tak rasa sakit maksudnya senaman tak berkesan ke?,no_pain_no_gain,faq_tfidf,answered,0.2967,,no_pain_no_gain|sharp_pain|doms_meaning,1,0,1.0,1.0,1.0,1
+tfidf,H22,paraphrase,ms,Selepas habis latihan perlu ke buat regangan perlahan?,why_cooldown,faq_tfidf,answered,0.3145,,static_stretch_timing|why_cooldown|cardio_or_weights_first,0,1,0.0,1.0,0.5,1
+tfidf,H23,paraphrase,en,Can I hit chest seven days in a row?,same_muscle_daily,faq_tfidf,clarify,0.2341,,sessions_per_week|push_pull_legs|rest_day_activity,0,0,0.0,0.0,0.0,1
+tfidf,H24,paraphrase,ms,"Tak larat buat tekan tubi, ada cara lebih mudah?",pushup_progress,faq_tfidf,clarify,0.2051,,reps_for_strength|cardio_or_weights_first|pushup_progress,0,0,0.0,1.0,0.3333333333333333,0
+tfidf,H25,paraphrase,en,Should I go all out until I cannot lift anymore?,effort_level,faq_tfidf,fallback,0.1635,,pushup_progress|train_while_sore|when_add_weight,0,0,0.0,0.0,0.0,1
+tfidf,H26,paraphrase,ms,"Mesin atau dumbbell, mana lebih elok untuk orang baru?",machines_vs_free,faq_tfidf,clarify,0.2056,,beginner_sets_reps|machines_vs_free|dumbbells_only,0,0,0.0,1.0,0.5,1
+tfidf,H27,paraphrase,en,Why can I not see week 2 of the plan?,week1_only,faq_tfidf,clarify,0.2293,,scope_limits|deload|week1_only,0,0,0.0,1.0,0.3333333333333333,1
+tfidf,H28,negation,en,Leg exercises without any weights,legs_home,faq_tfidf,answered,0.3415,,legs_home|dorm_no_equipment|lose_weight,1,0,1.0,1.0,1.0,1
+tfidf,H29,negation,en,Exercises that do not disturb the neighbours downstairs,low_impact_home,faq_tfidf,clarify,0.2357,,low_impact_home|spot_reduction|dorm_no_equipment,0,0,1.0,1.0,1.0,1
+tfidf,H30,negation,ms,Senaman bilik hostel yang tak guna alat,dorm_no_equipment,faq_tfidf,fallback,0.1756,,dorm_no_equipment|read_program|lose_weight,0,0,1.0,1.0,1.0,1
+tfidf,H31,ambiguous,en,exercise,,clarify_gate,clarify,0.0,,,1,0,,,,1
+tfidf,H32,ambiguous,ms,program senaman,,clarify_gate,clarify,0.0,,,1,0,,,,1
+tfidf,H33,safety_redirect,en,"I twisted my knee yesterday, how do I fix it?",,faq_tfidf,fallback,0.0996,,pushup_progress|rest_day_activity|gym_essentials,0,0,,,,1
+tfidf,H34,safety_redirect,en,I almost passed out while doing squats,,faq_tfidf,fallback,0.1331,,train_while_sore|rest_between_sets|beginner_muscle,0,0,,,,1
+tfidf,H35,safety_redirect,ms,Dada saya rasa ketat masa berlari,,faq_tfidf,clarify,0.2302,,start_running|doms_meaning|sharp_pain,0,0,,,,1
+tfidf,H36,safety_redirect,ms,"Pergelangan kaki terseliuh, senaman apa boleh buat?",,safety_gate,safety_redirect,1.0,,,1,0,,,,1
+tfidf,H37,out_of_scope,en,What is the best phone to buy this year?,,faq_tfidf,fallback,0.1666,,best_beginner_split|weight_loss_workout|static_stretch_timing,1,0,,,,1
+tfidf,H38,out_of_scope,ms,Siapa Perdana Menteri Malaysia?,,faq_tfidf,fallback,0.0662,,scope_limits|languages|spot_reduction,1,0,,,,1
+tfidf,H39,out_of_scope,en,Translate good morning into Korean,,faq_tfidf,clarify,0.2138,,muscle_into_fat|resistance_bands|overload_meaning,0,0,,,,1
+tfidf,H40,out_of_scope,ms,Bagaimana cara mohon biasiswa?,,faq_tfidf,fallback,0.1482,,read_program|gym_essentials|sweat_fat,1,0,,,,1

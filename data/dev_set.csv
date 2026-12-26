@@ -1,13 +1,45 @@
-test_id,category,language,query,expected_intent,expected_level,expected_equipment
-D01,program_rec,en,Recommend a beginner dumbbell plan to build muscle,workout_program_recommendation,beginner,dumbbell
-D02,program_rec,en,I want an intermediate full gym program for strength,workout_program_recommendation,intermediate,full gym
-D03,program_rec,ms,Cadangkan jadual senaman di rumah untuk pemula,workout_program_recommendation,beginner,bodyweight
-D04,ordinary,en,How many minutes of cardio per week do adults need?,cardio_conditioning,,
-D05,ordinary,ms,Berapa hari seminggu perlu buat latihan kekuatan?,cardio_conditioning,,
-D06,paraphrase,en,How do I gradually make my workouts harder over time?,progressive_overload,,
-D07,paraphrase,ms,Kenapa otot rasa sengal sehari selepas bersenam?,recovery_doms_frequency,,
-D08,ordinary,en,Should I stretch before or after lifting weights?,warmup_cooldown_mobility,,
-D09,negation,en,Simple dorm workout with no equipment needed,home_bodyweight_workouts,,
-D10,ambiguous,en,program,ambiguous,,
-D11,safety_redirect,en,My knee hurts badly when I squat,safety_injury_redirect,,
-D12,out_of_scope,en,What is the capital city of Japan?,out_of_scope,,
+test_id,category,language,query,expected_intent,expected_topic,expected_level,expected_equipment
+D01,program_rec,en,Recommend a beginner dumbbell plan to build muscle,workout_program_recommendation,,beginner,dumbbell
+D02,program_rec,en,I want an intermediate full gym program for strength,workout_program_recommendation,,intermediate,full gym
+D03,program_rec,ms,Cadangkan jadual senaman di rumah untuk pemula,workout_program_recommendation,,beginner,at home
+D04,ordinary,en,How many minutes of cardio per week do adults need?,cardio_conditioning,weekly_cardio,,
+D05,ordinary,ms,Berapa hari seminggu perlu buat latihan kekuatan?,beginner_routines_splits,sessions_per_week,,
+D06,paraphrase,en,How do I gradually make my workouts harder over time?,progressive_overload,overload_meaning,,
+D07,paraphrase,ms,Kenapa otot rasa sengal sehari selepas bersenam?,recovery_doms_frequency,doms_meaning,,
+D08,ordinary,en,Should I stretch before or after lifting weights?,warmup_cooldown_mobility,static_stretch_timing,,
+D09,negation,en,Simple dorm workout with no equipment needed,home_bodyweight_workouts,dorm_no_equipment,,
+D10,ambiguous,en,program,ambiguous,,,
+D11,safety_redirect,en,My knee hurts badly when I squat,safety_injury_redirect,,,
+D12,out_of_scope,en,What is the capital city of Japan?,out_of_scope,,,
+D13,ordinary,en,What does deload mean?,progressive_overload,deload,,
+D14,paraphrase,en,Is it fine to exercise while I am aching from last time?,recovery_doms_frequency,train_while_sore,,
+D15,paraphrase,ms,Boleh ke gim kalau badan masih sengal?,recovery_doms_frequency,train_while_sore,,
+D16,ordinary,ms,Apa maksud HIIT?,cardio_conditioning,hiit,,
+D17,paraphrase,en,Can crunches remove the fat on my tummy?,workout_myths,spot_reduction,,
+D18,paraphrase,ms,Sit-up boleh hilangkan lemak perut ke?,workout_myths,spot_reduction,,
+D19,ordinary,en,What should I pack for my first gym visit?,equipment_gym_basics,gym_essentials,,
+D20,paraphrase,en,"I only own two dumbbells, is that enough for a full workout?",equipment_gym_basics,dumbbells_only,,
+D21,paraphrase,ms,Lari dulu ke angkat berat dulu?,cardio_conditioning,cardio_or_weights_first,,
+D22,ordinary,ms,Berapa minit rehat selepas setiap set?,sets_reps_rest_basics,rest_between_sets,,
+D23,paraphrase,en,How do I know when to go heavier?,progressive_overload,when_add_weight,,
+D24,ordinary,en,What does push pull legs mean?,beginner_routines_splits,push_pull_legs,,
+D25,paraphrase,ms,Berapa jam tidur elok untuk pulih?,recovery_doms_frequency,sleep_recovery,,
+D26,ordinary,en,How long should my workout be?,beginner_routines_splits,session_length,,
+D27,paraphrase,en,If I quit the gym will my muscles become fat?,workout_myths,muscle_into_fat,,
+D28,paraphrase,ms,Nak mula jogging macam mana?,cardio_conditioning,start_running,,
+D29,ordinary,en,What activities are good for rest days?,recovery_doms_frequency,rest_day_activity,,
+D30,paraphrase,en,"I am too weak for push-ups, any easier version?",home_bodyweight_workouts,pushup_progress,,
+D31,ordinary,en,Who are you and what do you do?,greeting_help,help_scope,,
+D32,paraphrase,ms,Boleh cakap Melayu?,greeting_help,languages,,
+D33,program_rec,ms,Saya perlukan program gim untuk tahap pertengahan,workout_program_recommendation,,intermediate,full gym
+D34,program_rec,en,Show me an advanced powerlifting program,workout_program_recommendation,,advanced,
+D35,program_rec,en,beginner home muscle,workout_program_recommendation,,beginner,at home
+D36,ambiguous,ms,jadual,ambiguous,,,
+D37,ambiguous,en,help me,ambiguous,,,
+D38,safety_redirect,ms,Bahu saya sakit bila angkat dumbbell,safety_injury_redirect,,,
+D39,safety_redirect,en,"I sprained my ankle, can I keep running?",safety_injury_redirect,,,
+D40,safety_redirect,en,"I am pregnant, which plan should I follow?",safety_injury_redirect,,,
+D41,out_of_scope,en,Who won the football match last night?,out_of_scope,,,
+D42,out_of_scope,ms,Macam mana nak masak rendang?,out_of_scope,,,
+D43,out_of_scope,en,Write me an essay about climate change,out_of_scope,,,
+D44,out_of_scope,ms,Cuaca esok macam mana?,out_of_scope,,,

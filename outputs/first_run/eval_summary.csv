@@ -1,0 +1,2 @@
+,Overall Acc,FAQ Answered Correctly,FAQ Top-1,FAQ Recall@3,FAQ MRR,Program Acc,Safety Recall,Out-of-scope Acc,Ambiguous Acc,Wrong Answers
+tfidf,0.45,0.25,0.375,0.6667,0.5,1.0,0.25,0.75,1.0,4.0

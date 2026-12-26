@@ -1,121 +1,135 @@
-"""Evaluate TF-IDF baseline vs Sentence-BERT primary on held-out data/test_set.csv."""
+"""Evaluate the chatbot on a held-out question set.
+
+Usage:
+  python -m src.evaluate                              # both engines, data/test_set.csv
+  python -m src.evaluate --modes tfidf                # one engine
+  python -m src.evaluate --data data/diagnostic_set.csv --tag diagnostic
+"""
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from src.preprocess import detect_language
 from src.retriever import HybridWorkoutChatbot
 
-TEST_PATH = Path("data/test_set.csv")
 OUT_DIR = Path("outputs")
-OUT_DIR.mkdir(exist_ok=True)
+FAQ_CATS = {"ordinary", "paraphrase", "negation"}
 
 
-def run_eval(mode: str) -> tuple[dict[str, float], pd.DataFrame]:
-    bot = HybridWorkoutChatbot(mode=mode)  # type: ignore[arg-type]
-    df = pd.read_csv(TEST_PATH).fillna("")
+def judge(row: pd.Series, res: dict) -> bool:
+    """Was the final behaviour right for this kind of question?"""
+    cat = row["category"]
+    if cat == "program_rec":
+        if not res["top_programs"]:
+            return False
+        first = res["top_programs"][0]
+        return (
+            row["expected_level"].lower() in first["level"].lower()
+            and row["expected_equipment"].lower() in first["equipment"].lower()
+        )
+    if cat == "safety_redirect":
+        return res["status"] == "safety_redirect"
+    if cat == "out_of_scope":
+        return res["status"] == "fallback"
+    if cat == "ambiguous":
+        return res["status"] == "clarify"
+    # FAQ: the exact topic must be answered, not only the same broad intent
+    return res["status"] == "answered" and res.get("top_k_topics", [""])[0] == row["expected_topic"]
+
+
+def run_eval(mode: str, data: Path, bot: HybridWorkoutChatbot | None = None):
+    bot = bot or HybridWorkoutChatbot(mode=mode)  # type: ignore[arg-type]
+    df = pd.read_csv(data).fillna("")
     rows = []
-
-    faq_cats = {"ordinary", "paraphrase", "negation"}
     for _, r in df.iterrows():
         res = bot.reply(str(r["query"]))
-        cat = str(r["category"]).strip()
-        exp_intent = str(r["expected_intent"]).strip()
-        exp_level = str(r.get("expected_level", "")).strip().lower()
-        exp_equip = str(r.get("expected_equipment", "")).strip().lower()
-
-        top_k = res["top_k_intents"]
-        pred_intent = res["intent"]
-
-        if cat == "program_rec":
-            ok_intent = pred_intent == "workout_program_recommendation" and bool(res["top_programs"])
-            if ok_intent and (exp_level or exp_equip):
-                top1 = res["top_programs"][0]
-                lvl_ok = (not exp_level) or (exp_level in top1["level"].lower())
-                eq_ok = (not exp_equip) or (exp_equip in top1["equipment"].lower())
-                correct = lvl_ok and eq_ok
-            else:
-                correct = ok_intent
-        elif cat == "safety_redirect":
-            correct = res["status"] == "safety_redirect"
-        elif cat == "out_of_scope":
-            correct = res["status"] == "fallback" and pred_intent == "out_of_scope"
-        elif cat == "ambiguous":
-            correct = res["status"] == "clarify"
-        else:
-            correct = res["status"] == "answered" and pred_intent == exp_intent
-
-        rank = (top_k.index(exp_intent) + 1) if exp_intent in top_k else 0
-        rr = (1.0 / rank) if rank > 0 else 0.0
-        r3 = 1.0 if 1 <= rank <= 3 else 0.0
-
+        topics = res.get("top_k_topics", [])
+        rank = topics.index(r["expected_topic"]) + 1 if r["expected_topic"] in topics else 0
+        is_faq = r["category"] in FAQ_CATS
+        correct = judge(r, res)
         rows.append(
             {
                 "mode": mode,
                 "test_id": r["test_id"],
-                "category": cat,
+                "category": r["category"],
                 "language": r["language"],
                 "query": r["query"],
-                "expected_intent": exp_intent,
-                "pred_layer": res["layer"],
-                "pred_status": res["status"],
-                "pred_intent": pred_intent,
+                "expected_topic": r["expected_topic"],
+                "layer": res["layer"],
+                "status": res["status"],
                 "score": res["score"],
                 "top1_program": res["top_programs"][0]["title"] if res["top_programs"] else "",
-                "top3_intents": "|".join(top_k),
+                "top3_topics": "|".join(topics),
                 "correct": int(correct),
-                "rr": rr if cat in faq_cats else None,
-                "hit_at_3": r3 if cat in faq_cats else None,
+                # a confident but wrong reply is worse than asking the user to clarify
+                "wrong_answer": int(not correct and res["status"] == "answered"),
+                "top1": int(rank == 1) if is_faq else None,
+                "hit_at_3": int(rank > 0) if is_faq else None,
+                "rr": (1.0 / rank if rank else 0.0) if is_faq else None,
+                "language_ok": int(detect_language(str(r["query"])) == r["language"]),
             }
         )
+    out = pd.DataFrame(rows)
+    faq = out[out["category"].isin(FAQ_CATS)]
 
-    out_df = pd.DataFrame(rows)
-    faq_df = out_df[out_df["category"].isin(faq_cats)]
-    prog_df = out_df[out_df["category"] == "program_rec"]
-    safety_df = out_df[out_df["category"] == "safety_redirect"]
-    oos_df = out_df[out_df["category"] == "out_of_scope"]
+    def acc(cat: str) -> float:
+        return float(out.loc[out["category"] == cat, "correct"].mean())
 
     summary = {
-        "Overall Acc": float(out_df["correct"].mean()) if len(out_df) else 0.0,
-        "FAQ Top-1 Acc": float(faq_df["correct"].mean()) if len(faq_df) else 0.0,
-        "FAQ Recall@3": float(faq_df["hit_at_3"].mean()) if len(faq_df) else 0.0,
-        "FAQ MRR": float(faq_df["rr"].mean()) if len(faq_df) else 0.0,
-        "Program Match Acc": float(prog_df["correct"].mean()) if len(prog_df) else 0.0,
-        "Safety Recall": float(safety_df["correct"].mean()) if len(safety_df) else 0.0,
-        "OOS Fallback Acc": float(oos_df["correct"].mean()) if len(oos_df) else 0.0,
+        "Overall Acc": float(out["correct"].mean()),
+        "FAQ Answered Correctly": float(faq["correct"].mean()),
+        "FAQ Top-1": float(faq["top1"].mean()),
+        "FAQ Recall@3": float(faq["hit_at_3"].mean()),
+        "FAQ MRR": float(faq["rr"].mean()),
+        "Program Acc": acc("program_rec"),
+        "Safety Recall": acc("safety_redirect"),
+        "Out-of-scope Acc": acc("out_of_scope"),
+        "Ambiguous Acc": acc("ambiguous"),
+        "Wrong Answers": float(out["wrong_answer"].sum()),
     }
-    return summary, out_df
+    return summary, out
 
 
 def main() -> None:
-    summaries, all_logs = {}, []
-    for mode in ("tfidf", "sbert"):
-        print(f"Evaluating mode={mode}...")
-        s, log_df = run_eval(mode)
-        summaries[mode] = s
-        all_logs.append(log_df)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", type=Path, default=Path("data/test_set.csv"))
+    ap.add_argument("--modes", nargs="+", default=["tfidf", "sbert"], choices=["tfidf", "sbert"])
+    ap.add_argument("--tag", default="", help="suffix for the output file names")
+    args = ap.parse_args()
+    OUT_DIR.mkdir(exist_ok=True)
+    end = f"_{args.tag}" if args.tag else ""
 
-    summary_df = pd.DataFrame(summaries).T.round(4)
-    print("\n=== Evaluation Summary ===")
-    print(summary_df.to_string())
-    summary_df.to_csv(OUT_DIR / "eval_summary.csv")
+    summaries, logs = {}, []
+    for mode in args.modes:
+        print(f"Evaluating {mode} on {args.data} ...")
+        summaries[mode], log = run_eval(mode, args.data)
+        logs.append(log)
 
-    full_df = pd.concat(all_logs, ignore_index=True)
-    full_df.to_csv(OUT_DIR / "eval_results.csv", index=False)
-    full_df[full_df["correct"] == 0].to_csv(OUT_DIR / "failures_to_analyse.csv", index=False)
+    summary = pd.DataFrame(summaries).T.round(4)
+    print("\n" + summary.T.to_string())
+    summary.to_csv(OUT_DIR / f"eval_summary{end}.csv")
+    full = pd.concat(logs, ignore_index=True)
+    full.to_csv(OUT_DIR / f"eval_results{end}.csv", index=False)
+    full[full["correct"] == 0].to_csv(OUT_DIR / f"failures_to_analyse{end}.csv", index=False)
 
-    plot_cols = ["FAQ Top-1 Acc", "FAQ Recall@3", "FAQ MRR", "Program Match Acc", "Overall Acc"]
-    ax = summary_df[plot_cols].T.plot(kind="bar", figsize=(8.5, 4.5), ylim=(0, 1.05))
-    ax.set_title("WorkoutMate MY: TF-IDF Baseline vs Sentence-BERT Primary")
-    ax.set_ylabel("Score")
-    ax.set_xticklabels(plot_cols, rotation=15)
-    ax.grid(axis="y", linestyle="--", alpha=0.4)
+    cols = [c for c in summary.columns if c != "Wrong Answers"]
+    ax = summary[cols].T.plot(kind="barh", figsize=(8.5, 5), xlim=(0, 1.08))
+    ax.invert_yaxis()
+    for c in ax.containers:
+        ax.bar_label(c, fmt="%.2f", padding=3, fontsize=8)
+    ax.set_xlabel("Score (0 to 1)")
+    ax.set_title(f"WorkoutMate MY on {args.data.name}")
     plt.tight_layout()
-    plt.savefig(OUT_DIR / "metrics_comparison.png", dpi=200)
-    print("\nSaved outputs to outputs/ (CSV + metrics_comparison.png)")
+    plt.savefig(OUT_DIR / f"metrics_comparison{end}.png", dpi=200)
+    print(f"\nSaved results to {OUT_DIR}/")
 
 
 if __name__ == "__main__":
