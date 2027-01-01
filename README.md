@@ -1,4 +1,4 @@
-# WorkoutMate MY (`fitbuddy-tp2633`)
+# WorkoutMate MY (`WorkoutMateMY-fitbuddy`)
 
 A bilingual (**English / Bahasa Melayu**) hybrid NLP workout program finder and exercise FAQ chatbot built for **TP2633 (Natural Language Computing)** at Universiti Kebangsaan Malaysia (UKM).
 
